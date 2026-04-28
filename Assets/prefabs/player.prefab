@@ -1,0 +1,29 @@
+{
+  "__guid": "a4d33924-f7b5-470b-8531-50e50fc9058b",
+  "GameObjects": [
+    {
+      "__guid": "86bc591c-99c5-442a-9fb0-ec255b08e5e9",
+      "Flags": 0,
+      "Name": "Player",
+      "Position": "0,0,0",
+      "Tags": "player",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "Sandbox.NetworkObject",
+          "__guid": "f3abf894-3ee1-4d37-9759-450bcbe16897"
+        },
+        {
+          "__type": "Sandbox.CharacterController",
+          "__guid": "f3abf894-3ee1-4d37-9759-450bcbe16898"
+        },
+        {
+          "__type": "PlayerMovement",
+          "__guid": "f3abf894-3ee1-4d37-9759-450bcbe16899",
+          "MoveSpeed": 200,
+          "JumpForce": 400
+        }
+      ]
+    }
+  ]
+}
