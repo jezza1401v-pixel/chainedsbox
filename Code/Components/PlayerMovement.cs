@@ -8,6 +8,7 @@ public sealed class PlayerMovement : Component
 
 	private CharacterController _cc;
 	private Rigidbody _rb;
+	private CameraComponent _camera;
 
 	protected override void OnStart()
 	{
@@ -17,14 +18,18 @@ public sealed class PlayerMovement : Component
 
 	protected override void OnUpdate()
 	{
-		if (IsProxy) return;
+		if ( IsProxy ) return;
 
-		var camera = Scene.GetAllComponents<CameraComponent>().FirstOrDefault();
-		if (camera != null)
+		if ( !_camera.IsValid() )
+		{
+			_camera = Scene.GetAllComponents<CameraComponent>().FirstOrDefault();
+		}
+
+		if ( _camera.IsValid() )
 		{
 			// simple third person camera
-			camera.Transform.Position = Transform.Position + Vector3.Up * 100f + Vector3.Backward * 200f;
-			camera.Transform.Rotation = Rotation.LookAt((Transform.Position - camera.Transform.Position).Normal);
+			_camera.Transform.Position = Transform.Position + Vector3.Up * 100f + Vector3.Backward * 200f;
+			_camera.Transform.Rotation = Rotation.LookAt( (Transform.Position - _camera.Transform.Position).Normal );
 		}
 	}
 
