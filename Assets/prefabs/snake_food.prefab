@@ -1,0 +1,21 @@
+{
+  "__guid": "e1b2c3d4-e5f6-7890-1234-567890abcdef",
+  "GameObjects": [
+    {
+      "__guid": "f2c3d4e5-f678-9012-3456-7890abcdef12",
+      "Flags": 0,
+      "Name": "Food",
+      "Position": "0,0,0",
+      "Scale": "30,30,30",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "03d4e5f6-7890-1234-5678-90abcdef1234",
+          "Model": "models/dev/box.vmdl",
+          "Tint": "1,0,0,1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+@using Sandbox;
+@using Sandbox.UI;
+@inherits PanelComponent
+
+<root>
+    <div class="game-ui">
+        <div class="score-board">
+            Score: @(GameManager?.Score ?? 0)
+        </div>
+
+        @if (GameManager?.IsGameOver ?? false)
+        {
+            <div class="game-over-modal">
+                <h2>GAME OVER</h2>
+                <div class="final-score">Final Score: @GameManager.Score</div>
+
+                <div class="buttons">
+                    <button class="btn restart" onclick="@RestartGame">PLAY AGAIN</button>
+                    <button class="btn menu" onclick="@ReturnToMenu">MAIN MENU</button>
+                </div>
+            </div>
+        }
+    </div>
+</root>
+
+@code
+{
+    [Property] public SnakeGameManager GameManager { get; set; }
+
+    protected override int BuildHash()
+    {
+        return System.HashCode.Combine(GameManager?.Score, GameManager?.IsGameOver);
+    }
+
+    public void RestartGame()
+    {
+        GameManager?.StartGame();
+    }
+
+    public void ReturnToMenu()
+    {
+        Game.ActiveScene.LoadFromFile("scenes/main_menu.scene");
+    }
+}

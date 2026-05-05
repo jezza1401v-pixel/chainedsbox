@@ -1,0 +1,21 @@
+{
+  "__guid": "c1b2c3d4-e5f6-7890-1234-567890abcdef",
+  "GameObjects": [
+    {
+      "__guid": "d2c3d4e5-f678-9012-3456-7890abcdef12",
+      "Flags": 0,
+      "Name": "Snake Body",
+      "Position": "0,0,0",
+      "Scale": "40,40,40",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "e3d4e5f6-7890-1234-5678-90abcdef1234",
+          "Model": "models/dev/box.vmdl",
+          "Tint": "0,0.8,0,1"
+        }
+      ]
+    }
+  ]
+}

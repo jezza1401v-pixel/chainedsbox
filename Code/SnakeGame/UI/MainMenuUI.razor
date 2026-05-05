@@ -1,0 +1,88 @@
+@using Sandbox;
+@using Sandbox.UI;
+@inherits PanelComponent
+
+<root>
+    <div class="menu-container">
+        <div class="title">SNAKE</div>
+
+        <div class="buttons">
+            <button class="menu-btn" onclick="@StartGame">PLAY</button>
+            <button class="menu-btn" onclick="@ToggleSettings">SETTINGS</button>
+        </div>
+
+        <div class="leaderboard">
+            <div class="leaderboard-title">TOP SCORES</div>
+            <div class="score-list">
+                @foreach (var entry in HighScores)
+                {
+                    <div class="score-entry">
+                        <span class="name">@entry.DisplayName</span>
+                        <span class="score">@entry.Value</span>
+                    </div>
+                }
+            </div>
+        </div>
+
+        @if (ShowSettings)
+        {
+            <div class="settings-modal">
+                <div class="settings-content">
+                    <h2>Settings</h2>
+                    <div class="setting-item">
+                        <span>Music</span>
+                        <button class="toggle-btn" onclick="@ToggleMusic">@(MusicEnabled ? "ON" : "OFF")</button>
+                    </div>
+                    <button class="close-btn" onclick="@ToggleSettings">Close</button>
+                </div>
+            </div>
+        }
+    </div>
+</root>
+
+@code
+{
+    private Sandbox.Services.Leaderboards.Board Leaderboard;
+    private Sandbox.Services.Leaderboards.Entry[] HighScores = Array.Empty<Sandbox.Services.Leaderboards.Entry>();
+    private bool ShowSettings = false;
+    private bool MusicEnabled = true;
+
+    protected override void OnStart()
+    {
+        _ = LoadLeaderboard();
+    }
+
+    private async System.Threading.Tasks.Task LoadLeaderboard()
+    {
+        Leaderboard = Sandbox.Services.Leaderboards.GetFromStat("local.chained_together", "snake_highscore");
+        Leaderboard.MaxEntries = 100;
+        Leaderboard.SetAggregationMax();
+        Leaderboard.SetSortDescending();
+        await Leaderboard.Refresh();
+        HighScores = Leaderboard.Entries;
+        StateHasChanged();
+    }
+
+    public void StartGame()
+    {
+        Game.ActiveScene.LoadFromFile("scenes/snake_game.scene");
+    }
+
+    public void ToggleSettings()
+    {
+        ShowSettings = !ShowSettings;
+        StateHasChanged();
+    }
+
+    public void ToggleMusic()
+    {
+        MusicEnabled = !MusicEnabled;
+        // Apply music setting
+        StateHasChanged();
+    }
+
+    protected override int BuildHash()
+    {
+        return System.HashCode.Combine(ShowSettings, MusicEnabled, HighScores?.Length ?? 0);
+    }
+}

@@ -26,7 +26,7 @@
     "CsProjName": "",
     "HttpAllowList": null,
     "TickRate": 50,
-    "StartupScene": "scenes/main.scene",
+    "StartupScene": "scenes/main_menu.scene",
     "LaunchMode": "Normal",
     "ControlModes": {}
   }
