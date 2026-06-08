@@ -1,8 +1,8 @@
 {
-  "Title": "Chained Together",
+  "Title": "2024 Games",
   "Type": "game",
   "Org": "local",
-  "Ident": "chained_together",
+  "Ident": "games2024",
   "Schema": 1,
   "IncludeSourceFiles": false,
   "Resources": null,
@@ -11,9 +11,9 @@
   "Mounts": null,
   "IsStandaloneOnly": false,
   "Metadata": {
-    "MaxPlayers": 2,
-    "MinPlayers": 2,
-    "GameNetworkType": "Multiplayer",
+    "MaxPlayers": 1,
+    "MinPlayers": 1,
+    "GameNetworkType": "Singleplayer",
     "MapSelect": "Unrestricted",
     "MapList": [
       "facepunch.flatgrass"
@@ -21,12 +21,12 @@
     "RankType": "None",
     "PerMapRanking": false,
     "LeaderboardType": "None",
-    "GameCategory": "Coop",
+    "GameCategory": "Puzzle",
     "ProjectTemplate": null,
     "CsProjName": "",
     "HttpAllowList": null,
     "TickRate": 50,
-    "StartupScene": "scenes/main.scene",
+    "StartupScene": "scenes/game2048.scene",
     "LaunchMode": "Normal",
     "ControlModes": {}
   }
